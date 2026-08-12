@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우주비행사 지원 포트폴리오</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: #eef7ff;
+      background:
+        radial-gradient(circle at 80% 15%, #173b68 0, transparent 30%),
+        radial-gradient(circle at 15% 60%, #0c4554 0, transparent 25%),
+        #050d18;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.35;
+      background-image: radial-gradient(#fff 1px, transparent 1px);
+      background-size: 70px 70px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background: rgba(5, 13, 24, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      color: #69e9ff;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+      color: #b8c9dc;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #69e9ff;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 80px 8%;
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .label {
+      margin-bottom: 18px;
+      color: #69e9ff;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-family: Georgia, serif;
+      font-size: clamp(55px, 11vw, 130px);
+      font-weight: normal;
+      line-height: 0.9;
+      letter-spacing: -6px;
+    }
+
+    h1 span {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 1px #a8c4df;
+      font-style: italic;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: #aebed0;
+      font-size: 18px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 13px 24px;
+      color: #06101d;
+      background: #69e9ff;
+      border-radius: 30px;
+      font-weight: bold;
+    }
+
+    .button:hover {
+      background: #b6f6ff;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .dark-section {
+      background: rgba(9, 25, 43, 0.7);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .section-number {
+      color: #69e9ff;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      max-width: 780px;
+      margin: 12px 0 25px;
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 6vw, 70px);
+      font-weight: normal;
+      line-height: 1.05;
+    }
+
+    .intro {
+      max-width: 760px;
+      color: #aebed0;
+      font-size: 17px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .card {
+      min-height: 290px;
+      padding: 32px;
+      background: #0b1929;
+    }
+
+    .card:hover {
+      background: #10253c;
+    }
+
+    .card .number {
+      color: #69e9ff;
+      font-family: monospace;
+    }
+
+    .card h3 {
+      margin: 65px 0 15px;
+      font-family: Georgia, serif;
+      font-size: 30px;
+      font-weight: normal;
+    }
+
+    .card p {
+      color: #95a8bd;
+    }
+
+    .training-list {
+      max-width: 900px;
+      margin-top: 45px;
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .training {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 25px;
+      padding: 25px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .training strong {
+      color: #69e9ff;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .training h3 {
+      margin-bottom: 6px;
+    }
+
+    .training p {
+      color: #95a8bd;
+    }
+
+    .project-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+      margin-top: 45px;
+    }
+
+    .planet {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: radial-gradient(circle, #315d78, #10283e 38%, #07111d 70%);
+    }
+
+    .planet::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #b8d5df, #315a73 35%, #07111d 75%);
+      box-shadow: 0 0 80px rgba(105, 233, 255, 0.2);
+      transform: translate(-50%, -50%);
+    }
+
+    .planet::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 340px;
+      height: 120px;
+      border: 1px solid rgba(105, 233, 255, 0.5);
+      border-radius: 50%;
+      transform: translate(-50%, -50%) rotate(-20deg);
+    }
+
+    .project-text h3 {
+      margin-bottom: 20px;
+      font-family: Georgia, serif;
+      font-size: 42px;
+      font-weight: normal;
+      line-height: 1.1;
+    }
+
+    .project-text p {
+      color: #aebed0;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .fact {
+      padding: 15px;
+      background: #0b1929;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .fact strong {
+      display: block;
+      color: #69e9ff;
+      font-size: 12px;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact h2 {
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .contact p {
+      max-width: 650px;
+      margin: auto;
+      color: #aebed0;
+    }
+
+    footer {
+      padding: 30px 8%;
+      color: #70849a;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      nav ul {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      .cards,
+      .project-box {
+        grid-template-columns: 1fr;
+      }
+
+      .training {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      section {
+        padding: 75px 6%;
+      }
+
+      .hero {
+        padding-right: 6%;
+        padding-left: 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a class="logo" href="#">[이름] · ASTRONAUT CANDIDATE</a>
+
+    <ul>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#skills">역량</a></li>
+      <li><a href="#training">훈련</a></li>
+      <li><a href="#project">프로젝트</a></li>
+      <li><a href="#contact">연락처</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-content">
+      <p class="label">CANDIDATE SIGNAL · SEOUL, EARTH</p>
+
+      <h1>
+        Beyond
+        <span>Earth.</span>
+      </h1>
+
+      <p>
+        저는 <b>[이름]</b>, 우주비행사를 꿈꾸는 탐험가입니다.
+        과학적 사고와 강인한 체력, 흔들리지 않는 팀워크를 바탕으로
+        인류의 다음 우주 탐사에 기여하고자 합니다.
+      </p>
+
+      <a class="button" href="#about">지원자 소개 보기 ↓</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="dark-section">
+      <p class="section-number">01 · PERSONAL MISSION</p>
+      <h2>임무는 궤도에 오르기 전부터 시작됩니다.</h2>
+
+      <p class="intro">
+        우주비행사는 뛰어난 개인이 아니라 팀의 판단을 더 정확하게 만드는
+        동료라고 생각합니다. 저는 복잡한 문제를 작게 나누고 데이터를 통해
+        판단하며, 중요한 정보를 명확하게 공유하는 방식으로 일합니다.
+        연구와 탐사를 통해 지구의 삶에 도움이 되는 지식을 가져오는 것이
+        저의 목표입니다.
+      </p>
+    </section>
+
+    <section id="skills">
+      <p class="section-number">02 · CORE CAPABILITIES</p>
+      <h2>탐사 임무를 완수하는 세 가지 역량</h2>
+
+      <div class="cards">
+        <article class="card">
+          <span class="number">CAP / 01</span>
+          <h3>과학적 문제 해결</h3>
+          <p>
+            가설을 세우고 데이터를 통해 검증하며, 제한된 자원 안에서
+            실행 가능한 해결책을 설계합니다.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="number">CAP / 02</span>
+          <h3>극한 환경 적응</h3>
+          <p>
+            꾸준한 체력 훈련과 반복적인 절차 연습을 통해 압박이 큰
+            상황에서도 침착하게 판단합니다.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="number">CAP / 03</span>
+          <h3>다학제 팀워크</h3>
+          <p>
+            서로 다른 전문성을 가진 동료와 소통하며 공동의 결정을
+            만들고 임무 목표를 끝까지 책임집니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="training" class="dark-section">
+      <p class="section-number">03 · PREPARATION LOG</p>
+      <h2>매일의 훈련을 임무 기록으로</h2>
+
+      <div class="training-list">
+        <article class="training">
+          <strong>2026 · NOW</strong>
+          <div>
+            <h3>우주과학 전문지식 학습</h3>
+            <p>
+              궤도역학, 우주생리학, 항공우주 시스템 관련 강의와
+              전문 서적을 통해 기초 지식을 확장하고 있습니다.
+            </p>
+          </div>
+        </article>
+
+        <article class="training">
+          <strong>WEEKLY</strong>
+          <div>
+            <h3>체력 및 수영 훈련</h3>
+            <p>
+              심폐 지구력과 근력, 코어 운동 및 수영 기록을 주 단위로
+              관리하고 있습니다.
+            </p>
+          </div>
+        </article>
+
+        <article class="training">
+          <strong>ONGOING</strong>
+          <div>
+            <h3>영어 임무 커뮤니케이션</h3>
+            <p>
+              기술 브리핑과 비상 절차 보고를 영어로 연습하며 정확하고
+              신속하게 소통하는 능력을 기르고 있습니다.
+            </p>
+          </div>
+        </article>
+
+        <article class="training">
+          <strong>NEXT</strong>
+          <div>
+            <h3>응급처치 및 생존 교육</h3>
+            <p>
+              공인 응급처치 과정과 야외 생존 훈련 이수를 목표로
+              준비하고 있습니다.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="project">
+      <p class="section-number">04 · FEATURED MISSION</p>
+      <h2>프로젝트로 증명하는 탐사 역량</h2>
+
+      <div class="project-box">
+        <div class="planet" aria-label="우주 행성 일러스트레이션"></div>
+
+        <div class="project-text">
+          <h3>아날로그 탐사 임무 시뮬레이션</h3>
+
+          <p>
+            제한된 통신 시간과 자원 안에서 탐사 우선순위를 정하고,
+            센서 데이터를 활용해 이상 징후를 판별하는 팀 프로젝트입니다.
+            이 부분에는 본인이 실제로 수행한 프로젝트를 작성하면 됩니다.
+          </p>
+
+          <div class="facts">
+            <div class="fact">
+              <strong>ROLE</strong>
+              [팀 리더 / 시스템 담당]
+            </div>
+
+            <div class="fact">
+              <strong>TEAM</strong>
+              [팀원 수와 역할]
+            </div>
+
+            <div class="fact">
+              <strong>TOOLS</strong>
+              [Python / CAD / 센서]
+            </div>
+
+            <div class="fact">
+              <strong>OUTCOME</strong>
+              [측정 가능한 결과]
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact dark-section">
+      <p class="section-number">OPEN COMMUNICATION CHANNEL</p>
+      <h2>다음 임무를 함께 이야기하고 싶습니다.</h2>
+
+      <p>
+        연구, 항공우주 프로젝트, 아날로그 미션 및 멘토링 제안을
+        기다립니다. 아래 이메일을 본인의 실제 연락처로 변경해 주세요.
+      </p>
+
+      <a class="button" href="mailto:yourname@example.com">
+        yourname@example.com ↗
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 [이름] · Astronaut Candidate Portfolio · Seoul, Earth
+  </footer>
+</body>
+</html>
